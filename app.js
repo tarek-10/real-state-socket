@@ -1,9 +1,11 @@
-// server.js
+import "dotenv/config";
 import { Server } from "socket.io";
+
+const PORT = process.env.PORT || 4000;
 
 const io = new Server({
   cors: {
-    origin: "http://localhost:5173", // بورت React
+    origin: process.env.CLIENT_URL,
     methods: ["GET", "POST"],
   },
 });
@@ -41,6 +43,6 @@ io.on("connection", (socket) => {
   });
 });
 
-io.listen(4000, () => {
-  console.log("Socket.IO server running on port 4000");
+io.listen(PORT, () => {
+  console.log("Socket.IO server running on port", PORT);
 });
